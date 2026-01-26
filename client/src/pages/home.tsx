@@ -26,30 +26,30 @@ export default function Home() {
   const buttons = ["Botão 1", "Botão 2", "Botão 3", "Botão 4"];
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen flex items-center justify-center p-2 sm:p-6 lg:p-8 bg-[#0f172a]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-2xl"
+        className="w-full max-w-2xl px-2 sm:px-0"
       >
-        <Card className="backdrop-blur-xl bg-slate-900/40 border-slate-800 shadow-2xl overflow-hidden">
+        <Card className="backdrop-blur-xl bg-white/5 border-white/10 shadow-2xl overflow-hidden rounded-2xl sm:rounded-3xl">
           <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
           
-          <CardHeader className="text-center pb-2 pt-8 relative z-10">
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-4 border border-indigo-500/20 shadow-lg shadow-indigo-500/5">
-              <MousePointerClick className="w-6 h-6 text-indigo-400" />
+          <CardHeader className="text-center pb-2 pt-6 sm:pt-8 relative z-10 px-4">
+            <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-3 sm:mb-4 border border-indigo-500/20 shadow-lg shadow-indigo-500/5">
+              <MousePointerClick className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
             </div>
-            <CardTitle className="text-3xl font-display text-white tracking-tight">
+            <CardTitle className="text-2xl sm:text-3xl font-display text-white tracking-tight">
               Registo de Cliques
             </CardTitle>
-            <CardDescription className="text-slate-400 text-lg mt-2 font-normal">
+            <CardDescription className="text-slate-400 text-base sm:text-lg mt-1 sm:mt-2 font-normal">
               Clica num botão para registar na base de dados.
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="p-6 sm:p-8 relative z-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <CardContent className="p-4 sm:p-8 relative z-10">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
               {buttons.map((btn) => (
                 <ClickButton
                   key={btn}
@@ -57,6 +57,7 @@ export default function Home() {
                   onClick={() => handleBtnClick(btn)}
                   isLoading={createClick.isPending && createClick.variables?.button === btn}
                   disabled={createClick.isPending}
+                  className="text-sm sm:text-base py-3 sm:py-4 h-auto"
                 />
               ))}
             </div>
@@ -79,26 +80,26 @@ export default function Home() {
                       transition={{ type: "spring", stiffness: 300, damping: 25 }}
                       className="h-full w-full p-4 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between"
                     >
-                      <div className="flex items-center gap-3">
-                        <div className="p-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                          <CheckCircle2 className="w-5 h-5" />
+                      <div className="flex items-center gap-3 mb-2 sm:mb-0">
+                        <div className="p-1.5 sm:p-2 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
-                        <span className="text-xl font-medium text-white font-display">
+                        <span className="text-lg sm:text-xl font-medium text-white font-display">
                           {lastClick.button}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-center gap-2">
-                        <Badge variant="secondary" className="bg-slate-800 hover:bg-slate-700 text-slate-300 gap-1.5 py-1.5 px-3">
-                          <Hash className="w-3.5 h-3.5 text-indigo-400" />
+                      <div className="flex flex-wrap items-center justify-center gap-2 w-full sm:w-auto">
+                        <Badge variant="secondary" className="bg-slate-800/80 hover:bg-slate-700 text-slate-300 gap-1.5 py-1 sm:py-1.5 px-2.5 sm:px-3 text-xs sm:text-sm">
+                          <Hash className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-400" />
                           <span>Nº {lastClick.seq}</span>
                         </Badge>
-                        <Badge variant="secondary" className="bg-slate-800 hover:bg-slate-700 text-slate-300 gap-1.5 py-1.5 px-3">
-                          <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                        <Badge variant="secondary" className="bg-slate-800/80 hover:bg-slate-700 text-slate-300 gap-1.5 py-1 sm:py-1.5 px-2.5 sm:px-3 text-xs sm:text-sm">
+                          <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-400" />
                           <span>{lastClick.date}</span>
                         </Badge>
-                        <Badge variant="secondary" className="bg-slate-800 hover:bg-slate-700 text-slate-300 gap-1.5 py-1.5 px-3">
-                          <Clock className="w-3.5 h-3.5 text-indigo-400" />
+                        <Badge variant="secondary" className="bg-slate-800/80 hover:bg-slate-700 text-slate-300 gap-1.5 py-1 sm:py-1.5 px-2.5 sm:px-3 text-xs sm:text-sm">
+                          <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-indigo-400" />
                           <span>{lastClick.time}</span>
                         </Badge>
                       </div>
