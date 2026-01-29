@@ -4,9 +4,18 @@ import { ClickButton } from "@/components/ClickButton";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { MousePointerClick, Clock, Calendar, Hash, CheckCircle2 } from "lucide-react";
+import { MousePointerClick, Clock, Calendar, Hash, CheckCircle2, HelpCircle, BookOpen, Info, Database, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { type Click } from "@shared/schema";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogHeader, 
+  DialogTitle, 
+  DialogTrigger,
+  DialogDescription 
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [lastClick, setLastClick] = useState<Click | null>(null);
@@ -37,6 +46,57 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
           
           <CardHeader className="text-center pb-2 pt-6 sm:pt-8 relative z-10 px-4">
+            <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-slate-500 hover:text-indigo-400 hover:bg-indigo-500/10 transition-colors">
+                    <HelpCircle className="w-5 h-5" />
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="bg-slate-900 border-slate-800 text-slate-200 max-w-md">
+                  <DialogHeader>
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <BookOpen className="w-5 h-5" />
+                      </div>
+                      <DialogTitle className="text-xl font-display text-white">Manual do Utilizador</DialogTitle>
+                    </div>
+                    <DialogDescription className="text-slate-400">
+                      Bem-vindo ao sistema de registo de cliques.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-6 py-4">
+                    <section className="space-y-3">
+                      <div className="flex items-center gap-2 text-indigo-400 font-medium">
+                        <MousePointerClick className="w-4 h-4" />
+                        <h4>Como Registar</h4>
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Clica em qualquer um dos 4 botões coloridos no painel principal. Cada clique é enviado para a base de dados em tempo real.
+                      </p>
+                    </section>
+                    <section className="space-y-3">
+                      <div className="flex items-center gap-2 text-indigo-400 font-medium">
+                        <Info className="w-4 h-4" />
+                        <h4>Visualização</h4>
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        A secção "Último clique" mostra os detalhes do registo mais recente: o nome do botão, o número sequencial do dia e o carimbo de data/hora.
+                      </p>
+                    </section>
+                    <section className="space-y-3">
+                      <div className="flex items-center gap-2 text-indigo-400 font-medium">
+                        <Database className="w-4 h-4" />
+                        <h4>Exportação</h4>
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Utiliza o botão no fundo da página para descarregar um ficheiro CSV com todo o histórico de cliques para análise no Excel.
+                      </p>
+                    </section>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
             <div className="mx-auto w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-indigo-500/10 flex items-center justify-center mb-3 sm:mb-4 border border-indigo-500/20 shadow-lg shadow-indigo-500/5">
               <MousePointerClick className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-400" />
             </div>
@@ -132,7 +192,7 @@ export default function Home() {
             data-testid="link-download-csv"
           >
             <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <Download className="w-4 h-4" />
             </div>
             Download CSV de Dados
           </a>
