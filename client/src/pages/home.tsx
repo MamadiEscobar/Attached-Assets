@@ -123,6 +123,20 @@ export default function Home() {
         <p className="text-center text-slate-600 text-sm mt-6 font-medium">
           Sistema de Registo v1.0 • Desenvolvido com React & Node.js
         </p>
+
+        <div className="mt-8 flex justify-center">
+          <a 
+            href="/api/export/csv" 
+            download 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800/40 hover:bg-slate-800/60 border border-slate-700/50 text-slate-400 hover:text-white transition-all duration-200 text-sm font-medium backdrop-blur-sm"
+            data-testid="link-download-csv"
+          >
+            <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </div>
+            Download CSV de Dados
+          </a>
+        </div>
       </motion.div>
     </div>
   );

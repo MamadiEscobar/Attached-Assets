@@ -32,5 +32,32 @@ export async function registerRoutes(
     res.json(clicks);
   });
 
+  app.get("/api/export/csv", async (_req, res) => {
+    try {
+      const allClicks = await storage.getAllClicks();
+      
+      // Generate CSV content
+      const headers = ["ID", "Button", "Sequence", "Date", "Time"];
+      const rows = allClicks.map(c => [
+        c.id,
+        c.button,
+        c.seq,
+        c.date,
+        c.time
+      ]);
+      
+      const csvContent = [
+        headers.join(";"),
+        ...rows.map(r => r.join(";"))
+      ].join("\n");
+      
+      res.setHeader("Content-Type", "text/csv");
+      res.setHeader("Content-Disposition", "attachment; filename=cliques.csv");
+      res.status(200).send(csvContent);
+    } catch (err) {
+      res.status(500).json({ message: "Error exporting data" });
+    }
+  });
+
   return httpServer;
 }
