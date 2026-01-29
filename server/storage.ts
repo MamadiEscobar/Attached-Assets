@@ -5,6 +5,7 @@ import { eq, sql, and } from "drizzle-orm";
 export interface IStorage {
   createClick(insertClick: InsertClick): Promise<Click>;
   getClicksForDate(date: string): Promise<Click[]>;
+  getAllClicks(): Promise<Click[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -41,6 +42,13 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(clicks)
       .where(eq(clicks.date, date))
+      .orderBy(sql`${clicks.id} DESC`);
+  }
+
+  async getAllClicks(): Promise<Click[]> {
+    return await db
+      .select()
+      .from(clicks)
       .orderBy(sql`${clicks.id} DESC`);
   }
 }
